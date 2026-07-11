@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Cite the package, version, formula, and formulaVersion returned by the calculation."
+title: "BMITDEE JavaScript Platform"
+type: software
+version: 0.1.0
+date-released: 2026-07-11
+url: "https://www.bmitdee.com/developers/"
+repository-code: "https://github.com/bmitdee/bmitdee-js"
+license: MIT
+authors:
+  - family-names: "Prasain"
+    given-names: "Rajendra"

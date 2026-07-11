@@ -1,0 +1,12 @@
+[
+  {
+    "name": "175 cm adult reference",
+    "input": {
+      "heightCm": 175
+    },
+    "expected": {
+      "lowerKg": 56.66,
+      "upperKg": 76.26
+    }
+  }
+]

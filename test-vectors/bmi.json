@@ -1,0 +1,23 @@
+[
+  {
+    "name": "BMI at 70 kg and 175 cm",
+    "input": {
+      "weightKg": 70,
+      "heightCm": 175
+    },
+    "expected": {
+      "value": 22.86,
+      "category": "healthy-weight"
+    }
+  },
+  {
+    "name": "BMI category boundary below 25",
+    "input": {
+      "weightKg": 76.25,
+      "heightCm": 175
+    },
+    "expected": {
+      "category": "healthy-weight"
+    }
+  }
+]

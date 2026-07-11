@@ -1,0 +1,20 @@
+[
+  {
+    "name": "100 lb to kg",
+    "input": {
+      "value": 100,
+      "from": "lb",
+      "to": "kg"
+    },
+    "expected": 45.359237
+  },
+  {
+    "name": "70 inches to cm",
+    "input": {
+      "value": 70,
+      "from": "in",
+      "to": "cm"
+    },
+    "expected": 177.8
+  }
+]

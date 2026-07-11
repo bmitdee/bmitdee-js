@@ -1,0 +1,1 @@
+import {analyzeAdaptiveTDEE,generateSyntheticScenario} from "../packages/adaptive/dist/index.js";const s=generateSyntheticScenario({days:42,seed:7});console.log(analyzeAdaptiveTDEE(s.entries,{formulaTdee:2450,windowDays:42}));

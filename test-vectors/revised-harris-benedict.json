@@ -1,0 +1,15 @@
+[
+  {
+    "name": "Male example",
+    "input": {
+      "sex": "male",
+      "age": 35,
+      "weightKg": 82,
+      "heightCm": 178,
+      "formula": "revised-harris-benedict"
+    },
+    "expected": {
+      "value": 1790.99
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "name": "@bmitdee/adaptive",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Explainable adaptive TDEE estimation from longitudinal calorie and weight records.",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://www.bmitdee.com/developers/documentation/#adaptive"
+}

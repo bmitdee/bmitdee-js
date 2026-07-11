@@ -1,0 +1,21 @@
+{
+  "name": "@bmitdee/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Command-line interface for BMITDEE calculation packages.",
+  "license": "MIT",
+  "bin": {
+    "bmitdee": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "dependencies": {
+    "@bmitdee/core": "1.0.0",
+    "@bmitdee/adaptive": "0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

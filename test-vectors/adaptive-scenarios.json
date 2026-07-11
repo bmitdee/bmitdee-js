@@ -1,0 +1,28 @@
+[
+  {
+    "name": "28-day stable deficit synthetic scenario",
+    "generator": {
+      "days": 28,
+      "trueTdee": 2450,
+      "meanIntake": 2050,
+      "seed": 44
+    },
+    "expected": {
+      "adaptiveTdeeTolerance": 260,
+      "minimumQuality": "limited"
+    }
+  },
+  {
+    "name": "Insufficient seven-day history",
+    "generator": {
+      "days": 14,
+      "trueTdee": 2300,
+      "meanIntake": 2100,
+      "missingWeightRate": 0.55,
+      "seed": 12
+    },
+    "expected": {
+      "mayBeNull": true
+    }
+  }
+]

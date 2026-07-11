@@ -1,0 +1,13 @@
+[
+  {
+    "name": "500 kcal deficit",
+    "input": {
+      "tdee": 2500,
+      "deficitCalories": 500
+    },
+    "expected": {
+      "targetCalories": 2000,
+      "appliedDeficit": 500
+    }
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "name": "@bmitdee/core",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Deterministic BMI, BMR, TDEE, macro, healthy-weight, deficit and conversion functions.",
+  "license": "MIT",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://www.bmitdee.com/developers/documentation/#core"
+}

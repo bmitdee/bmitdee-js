@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Moderate 2000 kcal",
+    "input": {
+      "calories": 2000,
+      "preset": "moderate"
+    },
+    "expected": {
+      "protein": 150,
+      "fat": 77.8,
+      "carbs": 175
+    }
+  }
+]

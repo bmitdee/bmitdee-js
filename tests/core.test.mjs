@@ -1,0 +1,12 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {calculateBMI,calculateBMR,calculateTDEE,calculateMacros,calculateHealthyWeightRange,calculateCalorieDeficit,convertWeight,convertHeight,compareTDEEFormulas} from "../packages/core/dist/index.js";
+test("BMI example",()=>{const r=calculateBMI({weightKg:70,heightCm:175});assert.equal(r.value,22.86);assert.equal(r.category,"healthy-weight")});
+test("Mifflin male",()=>assert.equal(calculateBMR({sex:"male",age:35,weightKg:82,heightCm:178,formula:"mifflin-st-jeor"}).value,1762.5));
+test("Katch lean mass",()=>{const r=calculateBMR({sex:"male",age:35,weightKg:80,heightCm:180,bodyFatPercentage:20,formula:"katch-mcardle"});assert.equal(r.leanMassKg,64);assert.equal(r.value,1752.4)});
+test("TDEE multiplier",()=>assert.equal(calculateTDEE({sex:"male",age:35,weightKg:82,heightCm:178,activityMultiplier:1.55}).value,2731.88));
+test("Formula comparison includes two without body fat",()=>assert.equal(compareTDEEFormulas({sex:"male",age:35,weightKg:82,heightCm:178,activityMultiplier:1.55}).results.length,2));
+test("Healthy weight range",()=>{const r=calculateHealthyWeightRange({heightCm:175});assert.equal(r.lowerKg,56.66);assert.equal(r.upperKg,76.26)});
+test("Macros",()=>{const r=calculateMacros({calories:2000,preset:"moderate"});assert.equal(r.grams.protein,150);assert.equal(r.grams.carbs,175)});
+test("Deficit floor",()=>{const r=calculateCalorieDeficit({tdee:1500,deficitCalories:500,floorCalories:1200});assert.equal(r.targetCalories,1200);assert.equal(r.floorApplied,true)});
+test("Conversions",()=>{assert.ok(Math.abs(convertWeight(100,"lb","kg")-45.359237)<1e-6);assert.equal(convertHeight(70,"in","cm"),177.8)});
+test("Validation rejects impossible height",()=>assert.throws(()=>calculateBMI({weightKg:70,heightCm:10}),RangeError));

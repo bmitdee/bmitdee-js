@@ -1,0 +1,17 @@
+[
+  {
+    "name": "20 percent body fat",
+    "input": {
+      "sex": "male",
+      "age": 35,
+      "weightKg": 80,
+      "heightCm": 180,
+      "bodyFatPercentage": 20,
+      "formula": "katch-mcardle"
+    },
+    "expected": {
+      "value": 1752.4,
+      "leanMassKg": 64
+    }
+  }
+]

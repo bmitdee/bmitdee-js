@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Male metric example",
+    "input": {
+      "sex": "male",
+      "age": 35,
+      "weightKg": 82,
+      "heightCm": 178,
+      "formula": "mifflin-st-jeor"
+    },
+    "expected": {
+      "value": 1762.5
+    }
+  },
+  {
+    "name": "Female metric example",
+    "input": {
+      "sex": "female",
+      "age": 35,
+      "weightKg": 65,
+      "heightCm": 165,
+      "formula": "mifflin-st-jeor"
+    },
+    "expected": {
+      "value": 1365.25
+    }
+  }
+]

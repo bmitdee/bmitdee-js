@@ -1,0 +1,15 @@
+name: Release Assets
+on: {push: {tags: ["v*"]}}
+permissions: {contents: write}
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm install
+      - run: npm run check
+      - run: zip -r bmitdee-js-${GITHUB_REF_NAME}.zip packages methodology test-vectors examples README.md LICENSE CHANGELOG.md CITATION.cff
+      - uses: softprops/action-gh-release@v2
+        with: {files: "bmitdee-js-${{ github.ref_name }}.zip", generate_release_notes: true}

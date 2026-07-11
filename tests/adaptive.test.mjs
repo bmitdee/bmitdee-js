@@ -1,0 +1,8 @@
+import test from "node:test";import assert from "node:assert/strict";
+import {analyzeAdaptiveTDEE,generateSyntheticScenario} from "../packages/adaptive/dist/index.js";
+test("synthetic engine recovers true TDEE",()=>{const s=generateSyntheticScenario({days:56,trueTdee:2450,meanIntake:2050,waterNoiseKg:.16,intakeNoise:90,missingWeightRate:0,missingCalorieRate:0,seed:7});const r=analyzeAdaptiveTDEE(s.entries,{formulaTdee:2500,windowDays:42,bootstrapIterations:300});assert.ok(r.adaptiveTdee);assert.ok(Math.abs(r.adaptiveTdee-2450)<180);assert.ok(r.interval.lower<r.adaptiveTdee&&r.interval.upper>r.adaptiveTdee)});
+test("result deterministic",()=>{const s=generateSyntheticScenario({days:35,seed:99});const a=analyzeAdaptiveTDEE(s.entries,{windowDays:28,bootstrapIterations:200}),b=analyzeAdaptiveTDEE(s.entries,{windowDays:28,bootstrapIterations:200});assert.deepEqual(a.interval,b.interval)});
+test("insufficient data stays null",()=>{const s=generateSyntheticScenario({days:14,missingWeightRate:.7,seed:3});const r=analyzeAdaptiveTDEE(s.entries,{windowDays:14});assert.equal(r.adaptiveTdee,null)});
+test("invalid record is reported",()=>{const r=analyzeAdaptiveTDEE([{date:"bad",weightKg:80,calories:2000}]);assert.equal(r.excludedEntries.length,1)});
+test("outlier is excluded",()=>{const s=generateSyntheticScenario({days:35,waterNoiseKg:.08,seed:5});s.entries[15].weightKg+=8;const r=analyzeAdaptiveTDEE(s.entries,{windowDays:35,bootstrapIterations:100});assert.ok(r.excludedEntries.some(x=>x.reason==="weight-outlier"))});
+test("synthetic generator is deterministic",()=>assert.deepEqual(generateSyntheticScenario({days:20,seed:4}),generateSyntheticScenario({days:20,seed:4})));
